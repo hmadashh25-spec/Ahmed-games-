@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AHMED GAMES</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090d18;color:white;
+ font-family:Arial,sans-serif
+}
+header{
+ background:#111b30;padding:25px 15px;
+ text-align:center;border-bottom:2px solid #00e5ff
+}
+header h1{color:#00e5ff;font-size:36px;margin:5px}
+header p{color:#aab5ca}
+nav{
+ background:#121d32;padding:16px;
+ text-align:center;position:sticky;top:0;z-index:5
+}
+nav a{
+ color:white;text-decoration:none;margin:10px;
+ font-size:14px
+}
+nav a:hover{color:#00e5ff}
+.hero{
+ text-align:center;padding:55px 15px;
+ background:linear-gradient(130deg,#111b36,#24204c)
+}
+.hero h2{font-size:32px;color:#00e5ff}
+.search{
+ width:90%;max-width:500px;padding:15px;
+ border:2px solid #00e5ff;border-radius:25px;
+ background:#0b1223;color:white;font-size:16px
+}
+.categories{
+ display:flex;gap:10px;justify-content:center;
+ flex-wrap:wrap;padding:20px
+}
+.categories button{
+ background:#182943;color:white;border:1px solid #00bcd4;
+ padding:12px 17px;border-radius:20px;cursor:pointer
+}
+.categories button:hover,.categories button.active{
+ background:#00bcd4;color:#07101d
+}
+.container{padding:20px;max-width:1250px;margin:auto}
+.section-title{
+ color:#00e5ff;border-right:4px solid #00e5ff;
+ padding-right:12px;margin:25px 0
+}
+.games{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:20px
+}
+.game{
+ background:#141e32;border:1px solid #263b58;
+ border-radius:15px;overflow:hidden;
+ transition:.25s
+}
+.game:hover{transform:translateY(-6px);border-color:#00e5ff}
+.cover{
+ width:100%;height:145px;object-fit:cover;
+ background:#202d46
+}
+.game-content{padding:15px}
+.game h3{color:#00e5ff;margin:5px 0 10px}
+.game p{color:#b9c3d4;min-height:48px;font-size:14px}
+.tag{color:#ffc857;font-size:12px}
+.game a{
+ display:block;text-align:center;
+ background:#00cde8;color:#07101d;
+ padding:12px;border-radius:8px;
+ text-decoration:none;font-weight:bold
+}
+.game a:hover{background:#fff}
+.empty{display:none;text-align:center;padding:30px;color:#aaa}
+footer{
+ margin-top:40px;background:#111b30;
+ padding:30px;text-align:center;color:#aab5ca
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎮 AHMED GAMES</h1>
+<p>كل ألعابك المفضلة في مكان واحد</p>
+</header>
+
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#games">مكتبة الألعاب</a>
+<a href="#about">عن الموقع</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>اكتشف لعبتك القادمة!</h2>
+<p>أكبر مغامرات الألعاب تبدأ من هنا</p>
+<input class="search" id="search"
+placeholder="🔎 ابحث عن لعبة..."
+oninput="filterGames()">
+</section>
+
+<div class="categories">
+<button class="active" onclick="filterCategory('all',this)">الكل</button>
+<button onclick="filterCategory('football',this)">⚽ كرة القدم</button>
+<button onclick="filterCategory('racing',this)">🏎️ سباقات</button>
+<button onclick="filterCategory('action',this)">🔥 أكشن</button>
+<button onclick="filterCategory('adventure',this)">🗺️ مغامرات</button>
+<button onclick="filterCategory('puzzle',this)">🧩 ألغاز</button>
+</div>
+
+<main class="container" id="games">
+<h2 class="section-title">🔥 مكتبة الألعاب</h2>
+<div class="games" id="gameList"></div>
+<div class="empty" id="empty">لم يتم العثور على اللعبة.</div>
+</main>
+
+<section class="container" id="about">
+<h2 class="section-title">عن AHMED GAMES</h2>
+<p>موقع متخصص في اكتشاف الألعاب والتعرف عليها
+والوصول إلى صفحاتها الرسمية.</p>
+</section>
+
+<footer>
+<h2 style="color:#00e5ff">AHMED GAMES 🎮</h2>
+<p>جميع الحقوق محفوظة © 2026</p>
+<p>Designed by Ahmed</p>
+</footer>
+
+<script>
+const games = [
+["Block Juggle","puzzle","لعبة ألغاز ممتعة ومميزة.","https://play.google.com/store/apps/details?id=com.block.juggle","🎮"],
+["EA SPORTS FC Mobile","football","عش تجربة كرة القدم وابن فريق أحلامك.","https://play.google.com/store/search?q=EA%20SPORTS%20FC%20Mobile&c=apps","⚽"],
+["eFootball","football","مباريات كرة قدم وتجربة تنافسية.","https://play.google.com/store/search?q=eFootball&c=apps","⚽"],
+["Dream League Soccer","football","كوّن فريقك ونافس على البطولات.","https://play.google.com/store/search?q=Dream%20League%20Soccer&c=apps","🥅"],
+["Score! Hero","football","خض مغامرة لاعب كرة القدم.","https://play.google.com/store/search?q=Score%20Hero&c=apps","🏆"],
+["Asphalt Legends","racing","سباقات سيارات مليئة بالإثارة.","https://play.google.com/store/search?q=Asphalt%20Legends&c=apps","🏎️"],
+["Real Racing 3","racing","تجربة سباقات سيارات واقعية.","https://play.google.com/store/search?q=Real%20Racing%203&c=apps","🚗"],
+["Need for Speed No Limits","racing","سباقات ومنافسات سيارات.","https://play.google.com/store/search?q=Need%20for%20Speed%20No%20Limits&c=apps","🏁"],
+["Hill Climb Racing","racing","سباقات وتحديات ممتعة.","https://play.google.com/store/search?q=Hill%20Climb%20Racing&c=apps","🚙"],
+["CarX Drift Racing 2","racing","تحديات وانجراف السيارات.","https://play.google.com/store/search?q=CarX%20Drift%20Racing%202&c=apps","🏎️"],
+["Call of Duty Mobile","action","معارك ومنافسات جماعية.","https://play.google.com/store/search?q=Call%20of%20Duty%20Mobile&c=apps","🎯"],
+["Shadow Fight 2","action","قتال ومغامرات مليئة بالتحديات.","https://play.google.com/store/search?q=Shadow%20Fight%202&c=apps","🥷"],
+["Brawl Stars","action","مواجهات سريعة مع الأصدقاء.","https://play.google.com/store/search?q=Brawl%20Stars&c=apps","💥"],
+["Stumble Guys","action","تحديات جماعية مضحكة.","https://play.google.com/store/search?q=Stumble%20Guys&c=apps","🏃"],
+["Free Fire","action","منافسات بقاء جماعية.","https://play.google.com/store/search?q=Free%20Fire&c=apps","🔥"],
+["Minecraft","adventure","ابن عالمك واستكشفه.","https://play.google.com/store/search?q=Minecraft&c=apps","🧱"],
+["Roblox","adventure","اكتشف عوالم وألعاب متنوعة.","https://play.google.com/store/search?q=Roblox&c=apps","🌎"],
+["Subway Surfers","adventure","اجري وتجنب العقبات.","https://play.google.com/store/search?q=Subway%20Surfers&c=apps","🚆"],
+["Temple Run 2","adventure","مغامرة جري لا تنتهي.","https://play.google.com/store/search?q=Temple%20Run%202&c=apps","🏃"],
+["Terraria","adventure","استكشف وابنِ عالمك.","https://play.google.com/store/search?q=Terraria&c=apps","🌳"],
+["Candy Crush Saga","puzzle","حل الألغاز واجمع الحلوى.","https://play.google.com/store/search?q=Candy%20Crush%20Saga&c=apps","🍬"],
+["Cut the Rope","puzzle","حل الألغاز لإطعام الشخصية.","https://play.google.com/store/search?q=Cut%20the%20Rope&c=apps","🧩"],
+["2048","puzzle","اجمع الأرقام للوصول إلى 2048.","https://play.google.com/store/search?q=2048&c=apps","🔢"],
+["Brain Test","puzzle","اختبر ذكاءك بألغاز مختلفة.","https://play.google.com/store/search?q=Brain%20Test&c=apps","🧠"]
+];
+
+let currentCategory = "all";
+
+function showGames(){
+ const list=document.getElementById("gameList");
+ const search=document.getElementById("search").value.toLowerCase();
+ list.innerHTML="";
+
+ let count=0;
+
+ games.forEach(game=>{
+  const [name,category,description,url,emoji]=game;
+
+  if((currentCategory==="all" || category===currentCategory)
+  && name.toLowerCase().includes(search)){
+
+   count++;
+   const card=document.createElement("div");
+   card.className="game";
+
+   const cover=document.createElement("div");
+   cover.className="cover";
+   cover.style.display="grid";
+   cover.style.placeItems="center";
+   cover.style.fontSize="65px";
+   cover.textContent=emoji;
+
+   const content=document.createElement("div");
+   content.className="game-content";
+
+   const title=document.createElement("h3");
+   title.textContent=name;
+
+   const tag=document.createElement("span");
+   tag.className="tag";
+   tag.textContent=category;
+
+   const desc=document.createElement("p");
+   desc.textContent=description;
+
+   const link=document.createElement("a");
+   link.href=url;
+   link.target="_blank";
+   link.rel="noopener";
+   link.textContent="عرض اللعبة";
+
+   content.append(title,tag,desc,link);
+   card.append(cover,content);
+   list.appendChild(card);
+  }
+ });
+
+ document.getElementById("empty").style.display=
+ count===0?"block":"none";
+}
+
+function filterGames(){showGames()}
+
+function filterCategory(category,button){
+ currentCategory=category;
+ document.querySelectorAll(".categories button")
+ .forEach(btn=>btn.classList.remove("active"));
+ button.classList.add("active");
+ showGames();
+}
+
+showGames();
+</script>
+
+</body>
+</html>
